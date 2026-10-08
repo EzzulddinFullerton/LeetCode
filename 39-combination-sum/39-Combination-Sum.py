@@ -1,20 +1,20 @@
 class Solution:
     def combinationSum(self, candidates: list[int], target: int) -> list[list[int]]:
         result = []
-        def recursion(i, target, array):
-            if i == len(candidates):
-                if sum(array) == target:
-                    result.append(array.copy())
+        candidates.sort()
+
+        def backtrack(i, current_target, array):
+            if current_target == 0:
+                result.append(list(array))
                 return
-            if sum(array) == target:
-                result.append(array.copy())
-                return
-            if sum(array) > target:
-                return
-            array.append(candidates[i])
-            recursion(i, target, array)
-            array.pop()
-            recursion(i + 1, target, array)
+            
+            for j in range(i, len(candidates)):
+                if candidates[j] > current_target:
+                    break
+                
+                array.append(candidates[j])
+                backtrack(j, current_target - candidates[j], array)
+                array.pop()
         
-        recursion(0, target, [])
+        backtrack(0, target, [])
         return result
